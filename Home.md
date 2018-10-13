@@ -13,21 +13,22 @@ The S3 website url is `http://www.wraith.cloud.s3-website-eu-west-2.amazonaws.co
 
 1. Configure the bucket for static website hosting:<br><br>
 `$ aws s3 website s3://www.wraith.cloud/ --index-document index.html --error-document error.html`<br><br>
-1. Configure anonymous access to the bucket by setting the bucket policy to have public read access to anyone in the world:<br><br>`aws s3api put-bucket-policy --bucket www.wraith.cloud --policy file://s3-bucket-policy.json`<br><br>The policy file, `s3-bucket-policy.json`, is as follows:
+1. Configure anonymous access to the bucket by setting the bucket policy to have public read access to anyone in the world:<br><br>`aws s3api put-bucket-policy --bucket www.wraith.cloud --policy file://./.aws/s3-bucket-policy.json`<br><br>The policy file, `./.aws/s3-bucket-policy.json`, is as follows:
 ````
 {
-    "Id": "PolicyForPublicWebsiteContent",
-    "Statement": [
-        {
-            "Sid": "PublicReadGetObject",
-            "Effect": "Allow",
-            "Principal": {
-                "AWS": "*"
-            },
-            "Action": "s3:GetObject",
-            "Resource": "arn:aws:s3:::www.wraith.cloud/*"
-        }
-    ]
+  "Id": "PolicyForPublicWebsiteContent",
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadGetObject",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Effect": "Allow",
+      "Resource": "arn:aws:s3:::www.wraith.cloud/*",
+      "Principal": "*"
+    }
+  ]
 }
 ````
 
