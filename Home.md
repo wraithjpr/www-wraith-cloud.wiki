@@ -1,6 +1,4 @@
-Welcome to the www-wraith-cloud wiki!
-
----
+# Welcome to the www-wraith-cloud wiki!
 
 ## Deployment
 
